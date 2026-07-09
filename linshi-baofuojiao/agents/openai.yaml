@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "临时抱佛脚"
+  short_description: "根据目录、PPT、教材和真题动态规划期末突击复习。"
+  default_prompt: "Use $linshi-baofuojiao to create a confirmed course plan from my course目录 and guide chapter-by-chapter exam review."
