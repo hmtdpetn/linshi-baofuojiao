@@ -1,0 +1,4 @@
+interface:
+  display_name: "教材提炼"
+  short_description: "把扫描版教材分批提炼成可复用的章节 Markdown 学习资料"
+  default_prompt: "使用 $jiaocai-tilian 分批读取这本扫描版教材，并按小节生成精炼、可追溯的 Markdown 学习资料。"

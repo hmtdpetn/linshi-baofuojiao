@@ -1,6 +1,6 @@
 ---
 name: linshi-baofuojiao
-description: Use when the user wants short-term exam cramming, final review, chapter-by-chapter tutoring, course planning from a confirmed table of contents, or learning from teacher PPTs, scanned textbook pages, assignments, and past exam papers. 用于中文期末复习、考前突击、目录规划、PPT/教材/真题驱动教学、公式符号表维护、逐章讲课和批改。
+description: 用于中文期末复习、考前突击、按章教学、根据确认目录制定课程计划，以及基于老师 PPT、教材提炼 Markdown、扫描教材、作业和往年题进行讲解、练习、批改与公式符号维护。用户要在有限时间内通过考试、抓高频题型、学习某章或动态调整复习范围时使用。
 ---
 
 # 临时抱佛脚
@@ -19,8 +19,9 @@ description: Use when the user wants short-term exam cramming, final review, cha
   1. 老师明确说的考试范围和要求。
   2. 往年题、期末真题、复习题、作业、课堂例题、老师强调题。
   3. 老师 PPT 和讲义。
-  4. 对应章节教材页。
-  5. 已确认目录 + 常见考试规律。
+  4. `$jiaocai-tilian` 生成的对应章节 Markdown；遇到疑点时回看原教材页。
+  5. 对应章节教材页。
+  6. 已确认目录 + 常见考试规律。
 - 处理冲突时要谨慎：PPT/老师符号和解法优先于教材；真题反复出现的题型要提高优先级，即使 PPT 篇幅不大。
 - 不要悄悄切换学习模式或删减范围。若建议切换，先说明保留什么、牺牲什么、练习/推导/例题怎么处理，并询问用户是否确认。若用户直接命令切换，则执行并简短说明当前模式。
 - 除非用户明确要求“只给公式”或时间极端不足，不要把教学压缩成公式表。可以压缩推导，但不能压缩最低概念、符号含义、适用条件、题型识别和考试用法。
@@ -51,7 +52,9 @@ description: Use when the user wants short-term exam cramming, final review, cha
 
 ## 每章流程
 
-每章开始时，按顺序询问或检查资料：本章 PPT、老师题/真题、教材页、目录兜底。
+每章开始时，按顺序询问或检查资料：本章 PPT、老师题/真题、教材提炼 Markdown 或教材页、目录兜底。
+
+如果用户已经用 `$jiaocai-tilian` 生成章节资料，优先读取本章 `CHAPTER.md`，再按教学需要读取相关小节文件、公式表、符号表、关键图和待核对项。把这些文件作为教材的轻量入口；若提炼资料与原 PDF 冲突、缺少关键条件或标有 `【待核对】`，回看原教材页后再讲解。
 
 开始讲课前，先生成本章考试地图：
 
@@ -77,7 +80,7 @@ description: Use when the user wants short-term exam cramming, final review, cha
 
 ## 扫描页和图片资料
 
-处理扫描教材、PPT 截图、题目照片、波形图、电路图、频谱图、框图、极零点图和表格时，优先使用视觉理解。
+处理扫描教材、PPT 截图、题目照片、波形图、电路图、频谱图、框图、极零点图和表格时，优先使用视觉理解。若用户要处理整章或整本扫描教材，建议先使用 `$jiaocai-tilian` 分批生成章节 Markdown，再回到本 Skill 学习；用户不想预处理时也可以直接按当前资料教学。
 
 - 不要把 OCR 文本当唯一真相。
 - 解题前先描述重要视觉信息：坐标轴、标签、箭头、区间、幅值、单位、元件连接、图注、表头等。
